@@ -93,9 +93,6 @@ h2 {
   color: var(--muted);
   line-height: 1.8;
 }
-section {
-  scroll-margin-top: 20px;
-}
 .about {
   line-height: 1.9;
   border-top: 1px solid var(--line);
@@ -119,7 +116,9 @@ footer {
   background: #fffaf3;
 }
 #authorArea input,
-#authorArea textarea {
+#authorArea textarea,
+.comment-form input,
+.comment-form textarea {
   display: block;
   width: 100%;
   padding: 13px;
@@ -132,7 +131,8 @@ footer {
   min-height: 220px;
   resize: vertical;
 }
-#authorArea button {
+#authorArea button,
+.comment-form button {
   padding: 12px 20px;
   border: none;
   background: var(--wine);
@@ -146,6 +146,40 @@ footer {
   color: var(--wine);
 }
 .hidden { display: none !important; }
+.comments-area {
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.comments-area h4 {
+  font-size: 18px;
+  font-weight: normal;
+}
+.comment {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.comment-name {
+  font-size: 13px;
+  font-weight: bold;
+}
+.comment-date {
+  color: var(--muted);
+  font: 11px Arial, sans-serif;
+}
+.comment-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.comment-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+.comment-status {
+  color: var(--wine);
+  font: 13px Arial, sans-serif;
+}
 </style>
 </head>
 <body>
@@ -187,10 +221,8 @@ footer {
   </section>
 
   <section id="comments">
-    <h2>Comments</h2>
-    <p class="empty">
-      A space for readers to share their thoughts is coming soon.
-    </p>
+    <h2>Join the conversation</h2>
+    <p class="empty">Share your thoughts beneath any article.</p>
   </section>
 </main>
 
@@ -230,13 +262,9 @@ const SUPABASE_URL = "https://ymsbkcsvsbctxcbatfti.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-84JMAYqFgyMIAeEQrM5Vw_MhvnQP57";
 const OWNER_ID = "ee1389a1-61b4-4754-8584-b06a34f6b230";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const authorMode = new URLSearchParams(window.location.search).has("author");
-
 const authorArea = document.getElementById("authorArea");
 const loginArea = document.getElementById("loginArea");
 const publishArea = document.getElementById("publishArea");
@@ -281,8 +309,125 @@ function makeArticle(article) {
   const content = document.createElement("p");
   content.textContent = article.content;
 
-  articleBox.append(title, date, content);
+  const commentsArea = document.createElement("div");
+  commentsArea.className = "comments-area";
+
+  const heading = document.createElement("h4");
+  heading.textContent = "Comments";
+
+  const commentList = document.createElement("div");
+  commentList.className = "comment-list";
+
+  const form = document.createElement("form");
+  form.className = "comment-form";
+
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.placeholder = "Your name (optional)";
+  nameInput.maxLength = 60;
+
+  const textInput = document.createElement("textarea");
+  textInput.placeholder = "Write your comment...";
+  textInput.required = true;
+  textInput.maxLength = 1000;
+
+  const submit = document.createElement("button");
+  submit.type = "submit";
+  submit.textContent = "Post comment";
+
+  const message = document.createElement("p");
+  message.className = "comment-status";
+  message.setAttribute("role", "status");
+
+  form.append(nameInput, textInput, submit, message);
+  commentsArea.append(heading, commentList, form);
+  articleBox.append(title, date, content, commentsArea);
+
+  loadComments(article.id, commentList);
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const commentText = textInput.value.trim();
+    const displayName = nameInput.value.trim() || "Anonymous";
+
+    if (!commentText) {
+      message.textContent = "Please write a comment first.";
+      return;
+    }
+
+    submit.disabled = true;
+    message.textContent = "Posting...";
+
+    const { error } = await db
+      .from("comments")
+      .insert({
+        article_id: article.id,
+        display_name: displayName,
+        content: commentText
+      });
+
+    submit.disabled = false;
+
+    if (error) {
+      message.textContent = "Comment could not be posted. Please try again.";
+      console.error(error);
+      return;
+    }
+
+    textInput.value = "";
+    message.textContent = "Your comment has been posted!";
+    await loadComments(article.id, commentList);
+  });
+
   return articleBox;
+}
+
+async function loadComments(articleId, container) {
+  container.replaceChildren();
+
+  const { data, error } = await db
+    .from("comments")
+    .select("id, display_name, content, created_at")
+    .eq("article_id", articleId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = "Comments could not be loaded.";
+    container.appendChild(message);
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = "No comments yet. Be the first to comment.";
+    container.appendChild(message);
+    return;
+  }
+
+  data.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "comment";
+
+    const name = document.createElement("div");
+    name.className = "comment-name";
+    name.textContent = item.display_name || "Anonymous";
+
+    const date = document.createElement("div");
+    date.className = "comment-date";
+    date.textContent = new Date(item.created_at).toLocaleString();
+
+    const text = document.createElement("p");
+    text.className = "comment-text";
+    text.textContent = item.content;
+
+    box.append(name, date, text);
+    container.appendChild(box);
+  });
 }
 
 async function loadArticles() {
@@ -384,8 +529,8 @@ document.getElementById("articleForm").addEventListener("submit", async function
   const { error } = await db
     .from("articles")
     .insert({
-      title: title,
-      content: content,
+      title,
+      content,
       author_id: currentUser.id,
       published: true
     });

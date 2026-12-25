@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNSAID.</title>
+<meta name="description" content="A space for the truths we avoid and the realities we ignore.">
+<style>
+:root{--ink:#171416;--wine:#641c32;--paper:#f7f4f1;--muted:#756d70}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:var(--ink);color:white;padding:22px 7vw 18px;border-bottom:5px solid var(--wine)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.logo{font:900 clamp(42px,8vw,82px)/.9 Arial,sans-serif;letter-spacing:-5px;margin:34px 0 12px}
+.tag{max-width:680px;color:#e8dfe2;font-size:18px;line-height:1.55;margin:0 0 25px}
+nav{display:flex;gap:22px;flex-wrap:wrap;font:12px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
+nav a{color:white;text-decoration:none}
+main{max-width:1050px;margin:50px auto;padding:0 24px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--wine);text-transform:uppercase}
+h2{font:700 34px Arial,sans-serif;letter-spacing:-1px;margin:8px 0 24px}
+.intro{max-width:700px;color:var(--muted);font-size:17px;line-height:1.6}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+article{border-top:3px solid var(--wine);background:white;padding:22px;min-height:180px}
+article h3{font-size:24px;margin:8px 0}article p{line-height:1.55;color:#51494c;white-space:pre-wrap}
+.meta{font:11px Arial,sans-serif;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+footer{background:var(--ink);color:#cfc5c9;padding:30px 7vw;font:12px Arial,sans-serif;letter-spacing:1px}
+button{background:var(--wine);color:white;border:0;padding:11px 16px;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+button.secondary{background:#292326}input,textarea,select{width:100%;padding:12px;border:1px solid #cfc6c9;background:white;font:15px Georgia;margin:7px 0 14px}
+.admin{margin-top:50px;border:1px solid #d6cdd0;padding:22px;background:#eee9e7}
+.admin small{color:var(--muted);line-height:1.5;display:block}
+.hidden{display:none}
+@media(max-width:600px){.logo{letter-spacing:-3px}.tag{font-size:16px}main{margin:35px auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span>Independent voices · Unfiltered truths</span><span>Est. 2026</span></div>
+ <div class="logo">UNSAID.</div>
+ <p class="tag">A space for the truths we avoid, the realities we ignore, and the conversations we're afraid to have. We may cover our eyes, but the truth doesn't disappear.</p>
+ <nav><a href="#read">Read</a><a href="#about">About</a><a href="#comments">Comments</a></nav>
+</header>
+<main>
+ <section id="about"><div class="kicker">Look closer</div><h2>Some things need to be said.</h2><p class="intro">The uncomfortable conversations. The stories hidden in plain sight. The questions people are afraid to ask. This is a place to read, reflect, and speak honestly about what is happening around us.</p></section>
+ <section id="read" style="margin-top:55px"><div class="kicker">The collection</div><h2>Latest writing</h2><div id="posts" class="posts"><p class="intro">No writing has been published yet.</p></div></section>
+ <section id="comments" style="margin-top:55px"><div class="kicker">Have your say</div><h2>Reader comments</h2><p class="intro">Comments are for responses to published writing, not for submitting your own articles or poems.</p><div id="commentList"></div><label for="comment">Leave a comment</label><textarea id="comment" rows="3" placeholder="Write your response..."></textarea><button onclick="addComment()">Post comment</button></section>
+ <section class="admin" id="admin"><div class="kicker">Editor access</div><h2>Publish writing</h2><small>This starter version saves posts and comments only in this browser. It does not yet provide secure private editor access or shared public storage. Do not enter a password or private information here.</small>
+ <label>Title</label><input id="title" placeholder="Title of your piece">
+ <label>Category</label><select id="category"><option>Poetry</option><option>Essay</option><option>Reflection</option><option>Opinion</option><option>Rant</option></select>
+ <label>Writing</label><textarea id="body" rows="8" placeholder="Write here..."></textarea>
+ <button onclick="publish()">Publish on this browser</button>
+ </section>
+</main>
+<footer>UNSAID. &nbsp; THE TRUTH DOESN'T DISAPPEAR BECAUSE WE REFUSE TO SEE IT.</footer>
+<script>
+const get=(k)=>JSON.parse(localStorage.getItem(k)||'[]');
+function render(){let p=get('unsaid_posts');document.getElementById('posts').innerHTML=p.length?p.map((x,i)=>`<article><div class="meta">${esc(x.category)} · ${esc(x.date)}</div><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p><button class="secondary" onclick="delPost(${i})">Delete on this browser</button></article>`).join(''):'<p class="intro">No writing has been published yet.</p>';let c=get('unsaid_comments');document.getElementById('commentList').innerHTML=c.map(x=>`<article><p>${esc(x)}</p></article>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function publish(){let title=document.getElementById('title').value.trim(),body=document.getElementById('body').value.trim();if(!title||!body){alert('Add a title and your writing first.');return}let p=get('unsaid_posts');p.unshift({title,body,category:document.getElementById('category').value,date:new Date().toLocaleDateString()});localStorage.setItem('unsaid_posts',JSON.stringify(p));document.getElementById('title').value='';document.getElementById('body').value='';render()}
+function delPost(i){let p=get('unsaid_posts');p.splice(i,1);localStorage.setItem('unsaid_posts',JSON.stringify(p));render()}
+function addComment(){let v=document.getElementById('comment').value.trim();if(!v)return;let c=get('unsaid_comments');c.push(v);localStorage.setItem('unsaid_comments',JSON.stringify(c));document.getElementById('comment').value='';render()}
+render();
+</script>
+</body></html>

@@ -1,166 +1,158 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNSAID.</title>
-<meta name="description" content="A space for the truths we avoid and the realities we ignore.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNSAID. — Independent Voices</title>
+<meta name="description" content="UNSAID. — Independent voices, unfiltered truths.">
 <style>
 :root {
-  --ink:#171416;
-  --wine:#641c32;
-  --paper:#f7f4f1;
-  --muted:#756d70;
+  --cream: #f7f2e9;
+  --dark: #24211f;
+  --wine: #702c3b;
+  --muted: #817a73;
+  --line: #ded5c9;
 }
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 body {
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:Georgia,'Times New Roman',serif;
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Georgia, serif;
 }
 header {
-  background:var(--ink);
-  color:white;
-  padding:22px 7vw 18px;
-  border-bottom:5px solid var(--wine);
-}
-.top {
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
-  font:12px Arial;
-  letter-spacing:2px;
-  text-transform:uppercase;
+  background: var(--dark);
+  color: var(--cream);
+  padding: 25px 8%;
 }
 .logo {
-  font:900 clamp(42px,8vw,82px)/.9 Arial;
-  letter-spacing:-5px;
-  margin:34px 0 12px;
+  font-size: 30px;
+  letter-spacing: 4px;
+  font-weight: bold;
 }
-.tag {
-  max-width:680px;
-  color:#e8dfe2;
-  font-size:18px;
-  line-height:1.55;
-  margin:0 0 25px;
+header p {
+  color: #d8cfc5;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 nav {
-  display:flex;
-  gap:22px;
-  flex-wrap:wrap;
-  font:12px Arial;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
+  margin-top: 22px;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
 }
-nav a { color:white; text-decoration:none; }
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px;
+}
 main {
-  max-width:1050px;
-  margin:50px auto;
-  padding:0 24px;
-}
-.kicker {
-  font:11px Arial;
-  letter-spacing:2px;
-  color:var(--wine);
-  text-transform:uppercase;
-}
-h2 {
-  font:700 34px Arial;
-  letter-spacing:-1px;
-  margin:8px 0 24px;
+  max-width: 900px;
+  margin: auto;
+  padding: 55px 7%;
 }
 .intro {
-  max-width:700px;
-  color:var(--muted);
-  font-size:17px;
-  line-height:1.6;
+  padding: 35px 0 55px;
+  border-bottom: 1px solid var(--line);
 }
-.posts {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:18px;
-  margin-top:30px;
+.intro h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  font-weight: normal;
+  margin: 0 0 18px;
 }
-article {
-  border-top:3px solid var(--wine);
-  background:white;
-  padding:22px;
-  min-height:150px;
+.intro p {
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 550px;
 }
-article h3 { font-size:24px; margin:8px 0; }
-article p {
-  line-height:1.7;
-  color:#51494c;
-  white-space:pre-wrap;
+h2 {
+  font-size: 26px;
+  font-weight: normal;
+  margin-top: 45px;
+}
+.post {
+  border-bottom: 1px solid var(--line);
+  padding: 25px 0;
+}
+.post h3 {
+  font-size: 25px;
+  font-weight: normal;
+  margin: 0 0 12px;
+}
+.post p {
+  line-height: 1.9;
+  white-space: pre-wrap;
 }
 .date {
-  font:11px Arial;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:1px;
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.empty {
+  color: var(--muted);
+  line-height: 1.8;
+}
+section {
+  scroll-margin-top: 20px;
+}
+.about {
+  line-height: 1.9;
+  border-top: 1px solid var(--line);
+  margin-top: 50px;
+  padding-top: 20px;
 }
 footer {
-  background:var(--ink);
-  color:#cfc5c9;
-  padding:30px 7vw;
-  font:12px Arial;
-  letter-spacing:1px;
+  background: var(--dark);
+  color: var(--cream);
+  padding: 35px 8%;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
-button {
-  background:var(--wine);
-  color:white;
-  border:0;
-  padding:13px 20px;
-  cursor:pointer;
-  font:13px Arial;
-  margin:8px 5px 8px 0;
-}
-input, textarea {
-  width:100%;
-  padding:14px;
-  margin:8px 0 16px;
-  border:1px solid #c9bec2;
-  background:white;
-  font:15px Arial;
-}
-textarea { min-height:220px; resize:vertical; }
 #authorArea {
-  display:none;
-  margin-top:55px;
-  border-top:3px solid var(--wine);
-  padding-top:30px;
+  display: none;
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 25px;
+  border: 1px solid var(--line);
+  background: #fffaf3;
 }
-#loginBox, #dashboard { max-width:650px; }
+#authorArea input,
+#authorArea textarea {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  background: white;
+  font: 15px Georgia, serif;
+}
+#authorArea textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+#authorArea button {
+  padding: 12px 20px;
+  border: none;
+  background: var(--wine);
+  color: white;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
 #status {
-  color:var(--wine);
-  font:14px Arial;
-  margin:12px 0;
+  font: 13px Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--wine);
 }
-button:disabled { opacity:.5; cursor:not-allowed; }
-@media(max-width:600px) {
-  .logo { letter-spacing:-3px; }
-  .tag { font-size:16px; }
-  main { margin:35px auto; }
-}
+.hidden { display: none !important; }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="top">
-    <span>Independent voices · Unfiltered truths</span>
-    <span>Est. 2026</span>
-  </div>
   <div class="logo">UNSAID.</div>
-  <p class="tag">
-    A space for the truths we avoid, the realities we ignore,
-    and the conversations we're afraid to have.
-    We may cover our eyes, but the truth doesn't disappear.
-  </p>
+  <p>INDEPENDENT VOICES · UNFILTERED TRUTHS</p>
   <nav>
     <a href="#read">Read</a>
     <a href="#about">About</a>
@@ -169,244 +161,262 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 </header>
 
 <main>
+  <section class="intro">
+    <h1>Some things deserve to be said.</h1>
+    <p>
+      A space for thoughts, stories, opinions and feelings
+      that deserve to be heard. No filters. No pretending.
+      Just words.
+    </p>
+  </section>
 
-<section id="about">
-  <div class="kicker">Look closer</div>
-  <h2>Some things need to be said.</h2>
-  <p class="intro">
-    The uncomfortable conversations. The stories hidden in plain sight.
-    The questions people are afraid to ask. This is a place to read,
-    reflect, and speak honestly about what is happening around us.
-  </p>
-</section>
+  <section id="read">
+    <h2>Latest writing</h2>
+    <div id="posts">
+      <p class="empty">Loading articles...</p>
+    </div>
+  </section>
 
-<section id="read" style="margin-top:55px">
-  <div class="kicker">The collection</div>
-  <h2>Latest writing</h2>
-  <div class="posts" id="posts">
-    <p class="intro">Loading articles...</p>
-  </div>
-</section>
+  <section id="about" class="about">
+    <h2>About UNSAID.</h2>
+    <p>
+      UNSAID is a space for independent voices and honest
+      expression. A place where words can be shared,
+      thoughts can be explored and stories can be heard.
+    </p>
+  </section>
 
-<section id="comments" style="margin-top:55px">
-  <div class="kicker">Have your say</div>
-  <h2>Reader comments</h2>
-  <p class="intro">
-    The conversation starts here. Our shared comment section
-    is being set up.
-  </p>
-</section>
-
-<section id="authorArea">
-  <div class="kicker">UNSAID · Author access</div>
-  <h2>Author dashboard</h2>
-
-  <div id="loginBox">
-    <p class="intro">Sign in to manage your writing.</p>
-    <form id="loginForm">
-      <label>Email address</label>
-      <input id="email" type="email" required>
-      <label>Password</label>
-      <input id="password" type="password" required>
-      <button type="submit">Sign in</button>
-    </form>
-  </div>
-
-  <div id="dashboard" style="display:none">
-    <p class="intro">Your private writing space.</p>
-    <form id="articleForm">
-      <label>Article title</label>
-      <input id="articleTitle" type="text"
-        placeholder="Enter your title" required>
-      <label>Your article</label>
-      <textarea id="articleContent"
-        placeholder="Start writing..." required></textarea>
-      <button type="submit" id="publishButton">
-        Publish article
-      </button>
-    </form>
-    <button id="logoutButton" type="button">Sign out</button>
-  </div>
-  <p id="status"></p>
-</section>
-
+  <section id="comments">
+    <h2>Comments</h2>
+    <p class="empty">
+      A space for readers to share their thoughts is coming soon.
+    </p>
+  </section>
 </main>
 
+<section id="authorArea">
+  <h2>Author dashboard</h2>
+  <p class="empty">Private publishing area.</p>
+
+  <div id="loginArea">
+    <h3>Author login</h3>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Your email" required>
+      <input id="password" type="password" placeholder="Your password" required>
+      <button type="submit">Log in</button>
+    </form>
+  </div>
+
+  <div id="publishArea" class="hidden">
+    <h3>Write a new article</h3>
+    <form id="articleForm">
+      <input id="articleTitle" type="text" placeholder="Article title" required>
+      <textarea id="articleContent" placeholder="Write your article here..." required></textarea>
+      <button type="submit">Publish article</button>
+    </form>
+    <button id="logoutButton" type="button">Log out</button>
+  </div>
+
+  <p id="status" role="status"></p>
+</section>
+
 <footer>
-  UNSAID. &nbsp; THE TRUTH DOESN'T DISAPPEAR
-  BECAUSE WE REFUSE TO SEE IT.
+  UNSAID. · INDEPENDENT VOICES
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL =
-  "https://ymsbkcsvsbctxcbatfti.supabase.co";
+const SUPABASE_URL = "https://ymsbkcsvsbctxcbatfti.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-84JMAYqFgyMIAeEQrM5Vw_MhvnQP57";
+const OWNER_ID = "ee1389a1-61b4-4754-8584-b06a34f6b230";
 
-const SUPABASE_KEY =
-  "sb_publishable_-84JMAYqFgyMIAeEQrM5Vw_MhvnQP57";
-
-const OWNER_ID =
-  "ee1389a1-61b4-4754-8584-b06a34f6b230";
-
-const supabase = window.supabase.createClient(
+const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
 
-const authorArea = document.getElementById("authorArea");
-const loginBox = document.getElementById("loginBox");
-const dashboard = document.getElementById("dashboard");
-const statusBox = document.getElementById("status");
+const authorMode = new URLSearchParams(window.location.search).has("author");
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+const authorArea = document.getElementById("authorArea");
+const loginArea = document.getElementById("loginArea");
+const publishArea = document.getElementById("publishArea");
+const statusBox = document.getElementById("status");
+const posts = document.getElementById("posts");
+
+let currentUser = null;
+
+if (authorMode) {
+  authorArea.style.display = "block";
+}
+
+function showStatus(message) {
+  statusBox.textContent = message;
+}
+
+function showAuthor(user) {
+  currentUser = user;
+
+  if (user && user.id === OWNER_ID) {
+    loginArea.classList.add("hidden");
+    publishArea.classList.remove("hidden");
+    showStatus("You are logged in as the UNSAID author.");
+  } else {
+    currentUser = null;
+    loginArea.classList.remove("hidden");
+    publishArea.classList.add("hidden");
+  }
+}
+
+function makeArticle(article) {
+  const articleBox = document.createElement("article");
+  articleBox.className = "post";
+
+  const title = document.createElement("h3");
+  title.textContent = article.title;
+
+  const date = document.createElement("div");
+  date.className = "date";
+  date.textContent = new Date(article.created_at).toLocaleDateString();
+
+  const content = document.createElement("p");
+  content.textContent = article.content;
+
+  articleBox.append(title, date, content);
+  return articleBox;
 }
 
 async function loadArticles() {
-  const posts = document.getElementById("posts");
+  posts.replaceChildren();
 
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("articles")
-    .select("id,title,content,created_at")
+    .select("id, title, content, created_at")
     .eq("published", true)
-    .order("created_at", { ascending:false });
+    .order("created_at", { ascending: false });
 
   if (error) {
-    posts.textContent = "Articles could not be loaded.";
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = "Articles could not be loaded. Please try again later.";
+    posts.appendChild(message);
+    console.error(error);
     return;
   }
 
   if (!data || data.length === 0) {
-    posts.innerHTML =
-      '<p class="intro">New writing will appear here soon.</p>';
+    const message = document.createElement("p");
+    message.className = "empty";
+    message.textContent = "New writing will appear here soon.";
+    posts.appendChild(message);
     return;
   }
 
-  posts.innerHTML = data.map(article => `
-    <article>
-      <div class="date">
-        ${escapeHTML(new Date(article.created_at).toLocaleDateString())}
-      </div>
-      <h3>${escapeHTML(article.title)}</h3>
-      <p>${escapeHTML(article.content)}</p>
-    </article>
-  `).join("");
+  data.forEach(article => {
+    posts.appendChild(makeArticle(article));
+  });
 }
 
-async function checkAuthor() {
-  const { data } = await supabase.auth.getSession();
-  const user = data.session?.user;
+async function checkAuthorSession() {
+  const { data, error } = await db.auth.getSession();
 
-  if (user && user.id === OWNER_ID) {
-    loginBox.style.display = "none";
-    dashboard.style.display = "block";
-    statusBox.textContent = "You are signed in.";
-  } else {
-    loginBox.style.display = "block";
-    dashboard.style.display = "none";
-
-    if (user) {
-      statusBox.textContent = "This account has no author permissions.";
-      await supabase.auth.signOut();
-    }
+  if (error) {
+    showStatus("Could not check your login. Please refresh.");
+    return;
   }
-}
 
-if (new URLSearchParams(window.location.search).has("author")) {
-  authorArea.style.display = "block";
-  checkAuthor();
-}
+  const user = data.session ? data.session.user : null;
 
-document.getElementById("loginForm").addEventListener(
-  "submit", async function(event) {
-    event.preventDefault();
-    statusBox.textContent = "Signing in...";
-
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: document.getElementById("email").value,
-      password: document.getElementById("password").value
-    });
-
-    if (error) {
-      statusBox.textContent = "Login failed. Check your details.";
-      return;
-    }
-
-    if (data.user.id !== OWNER_ID) {
-      await supabase.auth.signOut();
-      statusBox.textContent = "This account is not authorised.";
-      return;
-    }
-
-    await checkAuthor();
-    statusBox.textContent = "Welcome to your author dashboard.";
+  if (user && user.id !== OWNER_ID) {
+    await db.auth.signOut();
+    showAuthor(null);
+    showStatus("This account is not authorised to publish.");
+    return;
   }
-);
 
-document.getElementById("articleForm").addEventListener(
-  "submit", async function(event) {
-    event.preventDefault();
+  showAuthor(user);
+}
 
-    const button = document.getElementById("publishButton");
-    button.disabled = true;
-    statusBox.textContent = "Publishing...";
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+  showStatus("Logging in...");
 
-    const { data: sessionData } =
-      await supabase.auth.getSession();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-    const user = sessionData.session?.user;
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
 
-    if (!user || user.id !== OWNER_ID) {
-      statusBox.textContent = "Please sign in with your author account.";
-      button.disabled = false;
-      return;
-    }
+  if (error) {
+    showStatus("Login failed: " + error.message);
+    return;
+  }
 
-    const title = document.getElementById("articleTitle").value.trim();
-    const content = document.getElementById("articleContent").value.trim();
+  if (!data.user || data.user.id !== OWNER_ID) {
+    await db.auth.signOut();
+    showAuthor(null);
+    showStatus("This account is not authorised to publish.");
+    return;
+  }
 
-    const { error } = await supabase.from("articles").insert({
-      title,
-      content,
-      author_id: user.id,
+  showAuthor(data.user);
+});
+
+document.getElementById("articleForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!currentUser || currentUser.id !== OWNER_ID) {
+    showStatus("Please log in with your author account first.");
+    return;
+  }
+
+  const title = document.getElementById("articleTitle").value.trim();
+  const content = document.getElementById("articleContent").value.trim();
+
+  if (!title || !content) {
+    showStatus("Please enter a title and article.");
+    return;
+  }
+
+  showStatus("Publishing...");
+
+  const { error } = await db
+    .from("articles")
+    .insert({
+      title: title,
+      content: content,
+      author_id: currentUser.id,
       published: true
     });
 
-    button.disabled = false;
-
-    if (error) {
-      statusBox.textContent = "Publishing failed: " + error.message;
-      return;
-    }
-
-    statusBox.textContent = "Your article has been published!";
-    document.getElementById("articleForm").reset();
-    await loadArticles();
+  if (error) {
+    showStatus("Could not publish: " + error.message);
+    return;
   }
-);
 
-document.getElementById("logoutButton").addEventListener(
-  "click", async function() {
-    await supabase.auth.signOut();
-    dashboard.style.display = "none";
-    loginBox.style.display = "block";
-    statusBox.textContent = "You have signed out.";
-  }
-);
+  document.getElementById("articleForm").reset();
+  showStatus("Your article has been published!");
+  await loadArticles();
+});
 
-supabase.auth.onAuthStateChange(() => {
-  if (new URLSearchParams(window.location.search).has("author")) {
-    checkAuthor();
+document.getElementById("logoutButton").addEventListener("click", async function() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showStatus("Could not log out: " + error.message);
+    return;
   }
+
+  showAuthor(null);
+  showStatus("You have logged out.");
 });
 
 loadArticles();
+
+if (authorMode) {
+  checkAuthorSession();
+}
 </script>
 
 </body>

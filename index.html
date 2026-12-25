@@ -1,9 +1,9 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UNSAID.</title>
 <meta name="description" content="A space for the truths we avoid and the realities we ignore.">
 
@@ -14,23 +14,19 @@
   --paper:#f7f4f1;
   --muted:#756d70;
 }
-
 * { box-sizing:border-box; }
-
 body {
   margin:0;
   background:var(--paper);
   color:var(--ink);
   font-family:Georgia,'Times New Roman',serif;
 }
-
 header {
   background:var(--ink);
   color:white;
   padding:22px 7vw 18px;
   border-bottom:5px solid var(--wine);
 }
-
 .top {
   display:flex;
   justify-content:space-between;
@@ -39,13 +35,11 @@ header {
   letter-spacing:2px;
   text-transform:uppercase;
 }
-
 .logo {
   font:900 clamp(42px,8vw,82px)/.9 Arial;
   letter-spacing:-5px;
   margin:34px 0 12px;
 }
-
 .tag {
   max-width:680px;
   color:#e8dfe2;
@@ -53,7 +47,6 @@ header {
   line-height:1.55;
   margin:0 0 25px;
 }
-
 nav {
   display:flex;
   gap:22px;
@@ -62,70 +55,53 @@ nav {
   letter-spacing:1.5px;
   text-transform:uppercase;
 }
-
-nav a {
-  color:white;
-  text-decoration:none;
-}
-
+nav a { color:white; text-decoration:none; }
 main {
   max-width:1050px;
   margin:50px auto;
   padding:0 24px;
 }
-
 .kicker {
   font:11px Arial;
   letter-spacing:2px;
   color:var(--wine);
   text-transform:uppercase;
 }
-
 h2 {
   font:700 34px Arial;
   letter-spacing:-1px;
   margin:8px 0 24px;
 }
-
 .intro {
   max-width:700px;
   color:var(--muted);
   font-size:17px;
   line-height:1.6;
 }
-
 .posts {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
   gap:18px;
   margin-top:30px;
 }
-
 article {
   border-top:3px solid var(--wine);
   background:white;
   padding:22px;
   min-height:150px;
 }
-
-article h3 {
-  font-size:24px;
-  margin:8px 0;
-}
-
+article h3 { font-size:24px; margin:8px 0; }
 article p {
   line-height:1.7;
   color:#51494c;
   white-space:pre-wrap;
 }
-
 .date {
   font:11px Arial;
   color:var(--muted);
   text-transform:uppercase;
   letter-spacing:1px;
 }
-
 footer {
   background:var(--ink);
   color:#cfc5c9;
@@ -133,7 +109,6 @@ footer {
   font:12px Arial;
   letter-spacing:1px;
 }
-
 button {
   background:var(--wine);
   color:white;
@@ -143,7 +118,6 @@ button {
   font:13px Arial;
   margin:8px 5px 8px 0;
 }
-
 input, textarea {
   width:100%;
   padding:14px;
@@ -152,34 +126,20 @@ input, textarea {
   background:white;
   font:15px Arial;
 }
-
-textarea {
-  min-height:220px;
-  resize:vertical;
-}
-
+textarea { min-height:220px; resize:vertical; }
 #authorArea {
   display:none;
   margin-top:55px;
   border-top:3px solid var(--wine);
   padding-top:30px;
 }
-
-#loginBox, #dashboard {
-  max-width:650px;
-}
-
+#loginBox, #dashboard { max-width:650px; }
 #status {
   color:var(--wine);
   font:14px Arial;
   margin:12px 0;
 }
-
-#authorArea button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
+button:disabled { opacity:.5; cursor:not-allowed; }
 @media(max-width:600px) {
   .logo { letter-spacing:-3px; }
   .tag { font-size:16px; }
@@ -195,15 +155,12 @@ textarea {
     <span>Independent voices · Unfiltered truths</span>
     <span>Est. 2026</span>
   </div>
-
   <div class="logo">UNSAID.</div>
-
   <p class="tag">
     A space for the truths we avoid, the realities we ignore,
     and the conversations we're afraid to have.
     We may cover our eyes, but the truth doesn't disappear.
   </p>
-
   <nav>
     <a href="#read">Read</a>
     <a href="#about">About</a>
@@ -241,48 +198,36 @@ textarea {
 </section>
 
 <section id="authorArea">
-
   <div class="kicker">UNSAID · Author access</div>
   <h2>Author dashboard</h2>
 
   <div id="loginBox">
     <p class="intro">Sign in to manage your writing.</p>
-
     <form id="loginForm">
       <label>Email address</label>
       <input id="email" type="email" required>
-
       <label>Password</label>
       <input id="password" type="password" required>
-
       <button type="submit">Sign in</button>
     </form>
   </div>
 
   <div id="dashboard" style="display:none">
-
     <p class="intro">Your private writing space.</p>
-
     <form id="articleForm">
       <label>Article title</label>
       <input id="articleTitle" type="text"
         placeholder="Enter your title" required>
-
       <label>Your article</label>
       <textarea id="articleContent"
         placeholder="Start writing..." required></textarea>
-
       <button type="submit" id="publishButton">
         Publish article
       </button>
     </form>
-
     <button id="logoutButton" type="button">Sign out</button>
-
   </div>
-
   <p id="status"></p>
-
 </section>
 
 </main>
@@ -293,7 +238,6 @@ textarea {
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const SUPABASE_URL =
   "https://ymsbkcsvsbctxcbatfti.supabase.co";
@@ -382,7 +326,6 @@ if (new URLSearchParams(window.location.search).has("author")) {
 document.getElementById("loginForm").addEventListener(
   "submit", async function(event) {
     event.preventDefault();
-
     statusBox.textContent = "Signing in...";
 
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -444,7 +387,6 @@ document.getElementById("articleForm").addEventListener(
 
     statusBox.textContent = "Your article has been published!";
     document.getElementById("articleForm").reset();
-
     await loadArticles();
   }
 );
